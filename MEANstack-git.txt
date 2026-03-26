@@ -1,0 +1,110 @@
+--STEP1 MEAN Stack is a combination of following components:
+	---MongoDB (Document database) – Stores and allows to retrieve 	data.
+	---Express (Back-end application framework) – Makes requests to --	---Database for Reads and Writes.
+	---Angular (Front-end application framework) – Handles Client and 	Server Requests
+	---Node.js (JavaScript runtime environment) – Accepts requests and 	displays results to end user
+		SIDE STUDY EXPLAINATION 
+	--- The pen systems interconnection(OSI) Model is a reference model 	developed by the (ISO) that provide s common basic for the 	coordination of standards development for the purpose of systems 	interconnection. 
+	
+--- THE 7 LAYERS OF OSI MODELS 
+	---Application layer
+	---presentation layer
+	---session layer 
+	---transport layer
+	---network layer
+	---data link layer
+	---physical layer
+	
+---Load Balancing 
+	---In computing, load balancing is the process of distributing a 	set of tasks over a set of resources (computing units) with the aim 	of making their overall processing more efficient.
+
+---TWO STAGE OF LOAD BALANCIG
+	Load balancing is the subject of research in the field of parallel 	computers. Two main approaches exist: 
+		
+	---static algorithms: which do not take into account the state of 	the different machines. 
+	---dynamic algorithms: which are usually more general and more 	efficient but require exchanges of information between the 	different computing units, at the risk of a loss of efficiency.
+
+--STEP2 RUNNING THE AWS CLOUD USIN UBUNTUN 
+	---Connect your ubuntu cloud server in your terminal either using 	bash
+	--- update the ubuntu (sudo apt update & upgrade) 
+
+--- adding certificates
+	--sudo apt -y install curl dirmngr apt-transport-https lsb-release 	ca-certificates
+
+	--curl -sL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+	
+---NODE INSTALLATION 
+	--- sudo apt install NodeJS -y
+	---
+
+--STEP3 In This step we're going to be installing MongoDB direct in our terminal
+
+	--- MongoDB stores data in a flexible manner, JSON-like documents
+  
+(Fields in a database can vary from document to document and data structure can be changed over time. For our example application, we are adding book records to MongoDB that contain book name, isbn number, author, and number of pages.)
+  
+
+PROCESS OF INSTALLING MONGDB
+1--(sudo apt-get install -y gnupg curl
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | \
+   sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg \
+   --dearmor)
+
+2--(echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list)
+
+sudo apt-get install -y mongodb-org
+
+Let's start the MongoDB 
+
+there's a little correction I make here
+when running sudo service mongodb start it show an error which start:Failed to start mongodb.service: Unit mongodb.service not found.
+
+So do some research and here is the correct process 
+
+
+sudo service mongod start
+
+
+ sudo systemctl enable mongod
+Created symlink /etc/systemd/system/multi-user.target.wants/mongod.service → /usr/lib/systemd/system/mongod.service.
+
+
+lets verify that is up running
+sudo systemctl status mongod
+
+--- Now let install NPM 
+sudo apt install -y npm not necessary because when installing node js npm has already been installed
+
+now install body-parser of npm (sudo npm install body-parser)
+
+after that create a directory ( mkdir books and cd to the directory cd Books), (after that inside the Book folder create a js file call server.js) 
+
+--STEP4 Install Express and set up routes to the server
+
+Express is a minimal and flexible Node.js web application framework that provides features for web and mobile applications. We will use Express in to pass book information to and from our MongoDB database.
+
+we can also use Mongoose package which provides a straight-forward, schema-based solution to model your application data. We will use Mongoose to establish a schema for the database to store data of our book register.
+
+sudo npm install express mongoose
+
+
+in the routes directory I edit the code From:
+app.get('*' (req, res) => { 
+   res.sendFile(path.join(__dirname, '../public', 'index.html'));
+
+});
+
+To:
+
+app.use((req, res) => {
+  res.sendFile(path.join(__dirname, '../public', 'index.html'));
+});
+
+
+after completing all the task my app isn't show on the browser
+here is solution I take 
+--- I checked the remote server running active
+--- then checked network access since I'm using remote cloud server (AWS EC2) so to find my public IP I use: curl ifconfig.me
+
+
+
